@@ -197,125 +197,134 @@ function Navbar() {
 }
 
 /* ---------------- Hero ---------------- */
-function Hero() {
+function HeroContent() {
   const { user } = useAuth();
+  return (
+    <div>
+      <Reveal>
+        <div className="inline-flex items-center gap-2 clay-sm rounded-full px-4 py-1.5 text-xs text-muted-foreground">
+          <Sparkles className="w-3.5 h-3.5" />
+          Now live in 40+ cities
+        </div>
+      </Reveal>
+      <Reveal delay={100}>
+        <h1 className="mt-6 text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.02]">
+          Any gym.
+          <br />
+          One day.
+          <br />
+          <span className="italic font-light">Zero commitment.</span>
+        </h1>
+      </Reveal>
+      <Reveal delay={200}>
+        <p className="mt-6 text-lg text-muted-foreground max-w-lg leading-relaxed">
+          Discover premium gyms near you and unlock instant day passes. Train on your own terms — no
+          contracts, no monthly fees.
+        </p>
+      </Reveal>
+      <Reveal delay={300}>
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          {user ? (
+            <Link
+              to="/dashboard"
+              className="btn-clay inline-flex items-center gap-2 px-7 py-4 font-semibold"
+            >
+              Dashboard <ArrowRight className="w-4 h-4" />
+            </Link>
+          ) : (
+            <Link
+              to="/login"
+              search={{ redirect: undefined }}
+              className="btn-clay inline-flex items-center gap-2 px-7 py-4 font-semibold"
+            >
+              Get Started <ArrowRight className="w-4 h-4" />
+            </Link>
+          )}
+          <a
+            href="#gyms"
+            className="btn-clay-ghost inline-flex items-center gap-2 px-7 py-4 font-semibold"
+          >
+            Explore Gyms
+          </a>
+        </div>
+      </Reveal>
+      <Reveal delay={400}>
+        <div className="mt-10 flex items-center gap-5">
+          <div className="flex -space-x-3">
+            {[0, 1, 2, 3].map((i) => (
+              <div
+                key={i}
+                className="w-10 h-10 rounded-full bg-card grid place-items-center"
+                style={{ boxShadow: "var(--shadow-clay-sm)" }}
+              >
+                <div className="w-4 h-4 rounded-full bg-foreground/80" />
+              </div>
+            ))}
+          </div>
+          <div>
+            <div className="flex items-center gap-1">
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} className="w-4 h-4 fill-foreground text-foreground" />
+              ))}
+              <span className="ml-2 text-sm font-semibold">4.9</span>
+            </div>
+            <div className="text-xs text-muted-foreground">Loved by 120k+ athletes</div>
+          </div>
+        </div>
+      </Reveal>
+    </div>
+  );
+}
+
+function HeroImage() {
+  return (
+    <Reveal delay={200}>
+      <div className="relative">
+        <div
+          className="absolute inset-6 rounded-[3rem] bg-card"
+          style={{ boxShadow: "var(--shadow-clay-lg)" }}
+        />
+        <img
+          src={heroCard}
+          alt="DayPass claymorphic access card"
+          width={1024}
+          height={1024}
+          className="relative w-full max-w-lg mx-auto animate-float"
+        />
+        <div className="clay-sm absolute -left-2 top-16 p-3 pr-4 animate-float-slow hidden sm:flex items-center gap-3">
+          <div className="w-10 h-10 rounded-2xl bg-foreground grid place-items-center">
+            <Zap className="w-5 h-5 text-background" />
+          </div>
+          <div>
+            <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
+              Booked in
+            </div>
+            <div className="text-sm font-semibold">12 seconds</div>
+          </div>
+        </div>
+        <div className="clay-sm absolute -right-2 bottom-10 p-3 pr-4 animate-float hidden sm:flex items-center gap-3">
+          <div className="w-10 h-10 rounded-2xl bg-foreground grid place-items-center">
+            <MapPin className="w-5 h-5 text-background" />
+          </div>
+          <div>
+            <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Nearby</div>
+            <div className="text-sm font-semibold">48 gyms</div>
+          </div>
+        </div>
+      </div>
+    </Reveal>
+  );
+}
+
+function Hero() {
   return (
     <section id="top" className="relative pt-40 pb-24 overflow-hidden">
       <div className="clay-blob w-[420px] h-[420px] -top-40 -left-40 opacity-60" />
       <div className="clay-blob w-[320px] h-[320px] top-40 right-[-120px] opacity-50" />
 
       <div className="relative mx-auto max-w-6xl px-4 grid lg:grid-cols-2 gap-14 items-center">
-        <div>
-          <Reveal>
-            <div className="inline-flex items-center gap-2 clay-sm rounded-full px-4 py-1.5 text-xs text-muted-foreground">
-              <Sparkles className="w-3.5 h-3.5" />
-              Now live in 40+ cities
-            </div>
-          </Reveal>
-          <Reveal delay={100}>
-            <h1 className="mt-6 text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.02]">
-              Any gym.
-              <br />
-              One day.
-              <br />
-              <span className="italic font-light">Zero commitment.</span>
-            </h1>
-          </Reveal>
-          <Reveal delay={200}>
-            <p className="mt-6 text-lg text-muted-foreground max-w-lg leading-relaxed">
-              Discover premium gyms near you and unlock instant day passes. Train on your own terms
-              — no contracts, no monthly fees.
-            </p>
-          </Reveal>
-          <Reveal delay={300}>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              {user ? (
-                <Link
-                  to="/dashboard"
-                  className="btn-clay inline-flex items-center gap-2 px-7 py-4 font-semibold"
-                >
-                  Dashboard <ArrowRight className="w-4 h-4" />
-                </Link>
-              ) : (
-                <Link
-                  to="/login"
-                  search={{ redirect: undefined }}
-                  className="btn-clay inline-flex items-center gap-2 px-7 py-4 font-semibold"
-                >
-                  Get Started <ArrowRight className="w-4 h-4" />
-                </Link>
-              )}
-              <a
-                href="#gyms"
-                className="btn-clay-ghost inline-flex items-center gap-2 px-7 py-4 font-semibold"
-              >
-                Explore Gyms
-              </a>
-            </div>
-          </Reveal>
-          <Reveal delay={400}>
-            <div className="mt-10 flex items-center gap-5">
-              <div className="flex -space-x-3">
-                {[0, 1, 2, 3].map((i) => (
-                  <div
-                    key={i}
-                    className="w-10 h-10 rounded-full bg-card grid place-items-center"
-                    style={{ boxShadow: "var(--shadow-clay-sm)" }}
-                  >
-                    <div className="w-4 h-4 rounded-full bg-foreground/80" />
-                  </div>
-                ))}
-              </div>
-              <div>
-                <div className="flex items-center gap-1">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-foreground text-foreground" />
-                  ))}
-                  <span className="ml-2 text-sm font-semibold">4.9</span>
-                </div>
-                <div className="text-xs text-muted-foreground">Loved by 120k+ athletes</div>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-
-        <Reveal delay={200}>
-          <div className="relative">
-            <div
-              className="absolute inset-6 rounded-[3rem] bg-card"
-              style={{ boxShadow: "var(--shadow-clay-lg)" }}
-            />
-            <img
-              src={heroCard}
-              alt="DayPass claymorphic access card"
-              width={1024}
-              height={1024}
-              className="relative w-full max-w-lg mx-auto animate-float"
-            />
-            <div className="clay-sm absolute -left-2 top-16 p-3 pr-4 animate-float-slow hidden sm:flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-foreground grid place-items-center">
-                <Zap className="w-5 h-5 text-background" />
-              </div>
-              <div>
-                <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                  Booked in
-                </div>
-                <div className="text-sm font-semibold">12 seconds</div>
-              </div>
-            </div>
-            <div className="clay-sm absolute -right-2 bottom-10 p-3 pr-4 animate-float hidden sm:flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-foreground grid place-items-center">
-                <MapPin className="w-5 h-5 text-background" />
-              </div>
-              <div>
-                <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                  Nearby
-                </div>
-                <div className="text-sm font-semibold">48 gyms</div>
-              </div>
-            </div>
-          </div>
-        </Reveal>
+        <HeroContent />
+        <HeroImage />
       </div>
     </section>
   );
