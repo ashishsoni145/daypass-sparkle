@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { fetchGyms } from "@/lib/api";
 import { MapPin, Search, Star, Loader2, ArrowLeft } from "lucide-react";
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useAuth } from "@/lib/auth-context";
 
 export const Route = createFileRoute("/search")({
@@ -19,12 +19,15 @@ function SearchPage() {
     queryFn: fetchGyms,
   });
 
-  const filteredGyms = gyms?.filter(
-    (gym) =>
-      gym.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      gym.city.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      gym.tag.toLowerCase().includes(searchTerm.toLowerCase()),
-  );
+  const filteredGyms = useMemo(() => {
+    const lowerSearchTerm = searchTerm.toLowerCase();
+    return gyms?.filter(
+      (gym) =>
+        gym.name.toLowerCase().includes(lowerSearchTerm) ||
+        gym.city.toLowerCase().includes(lowerSearchTerm) ||
+        gym.tag.toLowerCase().includes(lowerSearchTerm),
+    );
+  }, [gyms, searchTerm]);
 
   return (
     <div className="min-h-screen pb-24">
