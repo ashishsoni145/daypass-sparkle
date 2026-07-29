@@ -19,11 +19,12 @@ function SearchPage() {
     queryFn: fetchGyms,
   });
 
+  const lowerSearchTerm = searchTerm.toLowerCase();
   const filteredGyms = gyms?.filter(
     (gym) =>
-      gym.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      gym.city.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      gym.tag.toLowerCase().includes(searchTerm.toLowerCase()),
+      gym.name.toLowerCase().includes(lowerSearchTerm) ||
+      gym.city.toLowerCase().includes(lowerSearchTerm) ||
+      gym.tag.toLowerCase().includes(lowerSearchTerm),
   );
 
   return (
