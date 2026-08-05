@@ -49,7 +49,7 @@ function CheckoutPage() {
     if (gym) {
       const existingPasses = JSON.parse(localStorage.getItem("bookedPasses") || "[]");
       const newPass = {
-        id: Math.random().toString(36).substring(7),
+        id: crypto.randomUUID(),
         gymId: gym.id,
         gymName: gym.name,
         gymCity: gym.city,
