@@ -1,0 +1,3 @@
+🎯 **What:** Added missing tests for the `useAuth` hook, specifically targeting the error path when it's consumed outside of an `AuthProvider` context.
+📊 **Coverage:** The test covers both the error thrown (`"useAuth must be used within an AuthProvider"`) and the happy path (returning a default `AuthContext` value of `{ user: null, logout: Function, isLoading: true }` when wrapped within the provider).
+✨ **Result:** Enhanced the test suite coverage and prevented potential regression by providing safety nets on core application behavior.
