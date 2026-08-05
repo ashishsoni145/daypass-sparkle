@@ -65,7 +65,7 @@ function LoginPage() {
 
     if (search.redirect && search.redirect.startsWith("/") && !search.redirect.startsWith("//")) {
       // Validate redirect to prevent Open Redirect / XSS
-      window.location.href = search.redirect;
+      router.navigate({ to: search.redirect });
     } else {
       router.navigate({ to: "/dashboard" });
     }
